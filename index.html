@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق التخدير السريري</title>
+<meta name="claude:search" content="تطبيق عربي لأطباء وفنيي التخدير مبني على تصميم «تطبيق التخدير السريري». شاشات: تقييم ما قبل العملية (ASA وMallampati والصيام)، حاسبة جرعات حسب الوزن، مراقبة وبروتوكولات طوارئ (ABCDE وPALS للأطفال والحساسية المفرطة وفرط الحرارة الخبيث وسمية المخدر الموضعي)، مرجع سريع (مقاسات LMA ومقياس Aldrete)، وصفحة مصادر. يشبه anesthesia quick reference.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7F9;--sf:#fff;--sub:#EEF3F7;--ink:#0F2942;--mu:#4A607A;--ac:#0D7377;--acb:#0D7377;--acl:#E6F4F4;--ln:#D8E2EA;--al:#B91C1C;--alb:#FEE2E2;--wn:#B45309;--wnb:#FEF3C7;--ok:#047857;--okb:#D1FAE5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1620;--sf:#13232F;--sub:#1A2D3B;--ink:#E6EEF3;--mu:#9DB2C2;--ac:#4FC1B6;--acb:#0E7C80;--acl:#12353A;--ln:#26404F;--al:#FF8A80;--alb:#3A1D1B;--wn:#F0B44C;--wnb:#35290F;--ok:#6FD39A;--okb:#123324;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1620;--sf:#13232F;--sub:#1A2D3B;--ink:#E6EEF3;--mu:#9DB2C2;--ac:#4FC1B6;--acb:#0E7C80;--acl:#12353A;--ln:#26404F;--al:#FF8A80;--alb:#3A1D1B;--wn:#F0B44C;--wnb:#35290F;--ok:#6FD39A;--okb:#123324;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.7 Cairo,system-ui,Tahoma,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
+.hd{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--acb);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:20px;height:20px}
+.hd b{display:block;font-size:17px;font-weight:800;line-height:1.25}.hd small{color:var(--mu);font-size:12px;font-weight:600}
+.badge{margin-inline-start:auto;font-size:11px;font-weight:700;background:var(--wnb);color:var(--wn);padding:3px 10px;border-radius:99px;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:16px 16px 100px}
+h1{font-size:18px;font-weight:800;margin:4px 0 2px}h2{font-size:15px;font-weight:800;margin:20px 0 8px}
+.sub{color:var(--mu);font-size:13px;margin:0 0 14px}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 20px -2px rgba(15,41,66,.06)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mu);margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px}
+.seg button,.pill{flex:1;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-weight:800;font-size:13px;border-radius:12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--acb);color:#fff;border-color:var(--acb)}
+.grid6,.grid4{display:grid;gap:6px;margin-bottom:4px}.grid6{grid-template-columns:repeat(6,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.drug{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--ln)}
+.drug:first-of-type{border-top:0}
+.dn{font-weight:800;direction:ltr;text-align:right}
+.dd{font-size:22px;font-weight:800;color:var(--ac);text-align:left}
+.dm{grid-column:1/-1;font-size:12.5px;color:var(--mu);font-weight:500}
+.tag{font-size:11px;font-weight:700;background:var(--wnb);color:var(--wn);border-radius:99px;padding:1px 8px;margin-inline-start:6px}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13.5px;font-weight:600;background:var(--wnb);color:var(--wn)}
+.msg.al{background:var(--alb);color:var(--al)}.msg.ok{background:var(--okb);color:var(--ok)}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:16px;margin-bottom:10px;box-shadow:0 4px 20px -2px rgba(15,41,66,.06)}
+summary{padding:14px;font-weight:800;cursor:pointer;min-height:48px;list-style-position:inside}
+details[open] summary{border-bottom:1px solid var(--ln)}
+details.em{border-inline-start:5px solid var(--al)}
+.body{padding:6px 14px 14px}.body ol,.body ul{margin:6px 0;padding-inline-start:22px}.body li{margin:5px 0}
+.body h3,.card h3{font-size:13px;font-weight:800;margin:14px 0 4px}.body h3{color:var(--al)}.card h3{color:var(--ac)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;margin:6px 0;padding:4px 10px;background:var(--bg);border-radius:12px}
+.chk input{width:20px;min-height:20px;height:20px;flex:none;accent-color:var(--ac)}
+nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--sf);border-top:1px solid var(--ln);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:25}
+nav button{border:0;background:none;color:var(--mu);font:inherit;font-size:10.5px;font-weight:700;min-height:54px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav svg{width:20px;height:20px}
+nav button[aria-selected=true]{color:var(--ac);background:var(--acl);font-weight:800}
+nav button.e[aria-selected=true]{color:var(--al);background:var(--alb)}
+.sec{display:none}.sec.on{display:block}
+textarea{min-height:170px;font-size:13.5px;line-height:1.7}
+.btn{background:var(--acb);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:800;min-height:44px;padding:0 18px;cursor:pointer;margin-top:8px}
+.ri{padding:8px 0;border-top:1px solid var(--ln)}.ri:first-of-type{border-top:0}
+.ri b{display:block;font-size:13.5px;font-weight:800;unicode-bidi:plaintext}.ri span{display:block;font-size:12.5px;color:var(--mu);font-weight:500}
+.card a,.ri a{color:var(--ac);word-break:break-all}
+.ref{font-size:12px;color:var(--mu);margin:14px 0 0;border-top:1px dashed var(--ln);padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-weight:700;font-size:12px;border-radius:12px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.r[aria-pressed=true]{background:var(--al);border-color:var(--al);color:var(--bg)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sub);border:1px solid var(--ln);padding:4px;border-radius:12px;margin-bottom:12px}
+.mode button{border:0;background:none;color:var(--ink);font:inherit;font-weight:800;font-size:13px;border-radius:9px;min-height:40px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--sf);box-shadow:0 1px 3px rgba(15,41,66,.15)}.mode button.r{color:var(--al)}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vt .card{margin:0}.vt input{font-size:20px;font-weight:800;text-align:center}.vt .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pc{border-color:var(--al)}.pt{display:flex;justify-content:space-between;align-items:center;gap:8px}.pt b{color:var(--al);font-size:14px;font-weight:800}
+.bd{font-size:10.5px;font-weight:800;background:var(--alb);color:var(--al);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.pc h3{color:var(--al);font-size:13px;margin:14px 0 4px}
+.stp{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:var(--bg);border-radius:12px;margin:6px 0;font-size:14px;font-weight:600;color:var(--ink)}
+.stp input{width:20px;height:20px;min-height:20px;padding:0;flex:none;margin-top:4px;accent-color:var(--al)}
+.dsc{font-size:12px;color:var(--mu);margin:4px 0 0;min-height:20px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:8px;min-height:0;padding:0;border:0;background:var(--sub);border-radius:99px;margin:14px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acb);border:3px solid var(--sf);box-shadow:0 2px 6px rgba(13,115,119,.35)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acb);border:3px solid var(--sf)}
+.ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mu);font-weight:600}
+.wr{display:flex;align-items:center;gap:8px}.wr input[type=number]{width:96px;text-align:center;font-weight:800;color:var(--ac)}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{padding:6px 4px;border-top:1px solid var(--ln);text-align:center}.tb th{color:var(--mu);font-size:12px;border-top:0}
+details.rc{box-shadow:none}
+.foot{font-size:12px;color:var(--mu);margin-top:18px;background:var(--wnb);color:var(--wn);padding:10px 12px;border-radius:12px;font-weight:600}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B5A6B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التخدير السريري">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<header><div class="hd"><span class="logo"><img src="icon-192.png" alt="" width="36" height="36" style="width:100%;height:100%;border-radius:12px;display:block"></span><div><b>تطبيق التخدير السريري</b><small>مرجع سريع للتخدير</small></div><span class="badge">نموذج أولي</span></div></header>
+<main>
+<section class="sec on" id="t-pre">
+<h1>تقييم ما قبل العملية</h1>
+<p class="sub">Pre-Operative Assessment · لا يُحفظ شيء من البيانات، والملخص ينتج في الصفحة فقط.</p>
+<div id="pmsg"></div>
+<div class="card">
+<div class="row3">
+<div><label for="pa">العمر</label><input id="pa" type="number" inputmode="numeric"></div>
+<div><label for="pw">الوزن kg</label><input id="pw" type="number" inputmode="decimal"></div>
+<div><label for="ph">الطول cm</label><input id="ph" type="number" inputmode="numeric"></div>
+</div>
+<div id="bmi" class="sub" style="margin:8px 0 0"></div>
+</div>
+<div class="card"><label>تصنيف الحالة البدنية (ASA)</label><input type="hidden" id="asa"><div class="grid6" id="asaG"></div><p class="dsc" id="asaD"></p>
+<label style="margin-top:12px">تقييم المجرى الهوائي (Mallampati)</label><input type="hidden" id="mp"><div class="grid4" id="mpG"></div><p class="dsc" id="mpD"></p>
+<label class="chk"><input type="checkbox" id="emg"> عملية طارئة (E)</label></div>
+<h2>مؤشرات المجرى الهوائي</h2>
+<div class="card" id="airway"></div>
+<h2>التاريخ المرضي</h2>
+<div class="card" id="cond"></div>
+<h2>الصيام</h2>
+<div class="card row">
+<div><label for="fs">آخر أكل صلب (ساعات)</label><input id="fs" type="number" inputmode="decimal"></div>
+<div><label for="fl">آخر سوائل صافية (ساعات)</label><input id="fl" type="number" inputmode="decimal"></div>
+</div>
+<h2>الملخص النصي</h2>
+<textarea id="sum" readonly aria-label="ملخص التقييم"></textarea>
+<button class="btn" id="cp">نسخ الملخص</button>
+<h2>الأدوية قبل العملية</h2>
+<div class="card body" style="padding-top:10px"><ul>
+<li>مضادات التخثر (CHEST 2022): الوارفارين يُوقف ٥ أيام قبل العملية. DOAC تُوقف يومًا للنزف المنخفض أو المتوسط ويومين للعالي مع وظائف كلى طبيعية، وdabigatran ٣–٤ أيام إذا GFR أقل من ٥٠. الأسبرين يُكمل غالبًا. توقيتات التخدير الناحي غير مشمولة هنا.</li>
+<li>SGLT2 inhibitors: توصي FDA بإيقاف canagliflozin وdapagliflozin وempagliflozin قبل ٣ أيام على الأقل، وertugliflozin قبل ٤ أيام، لخطر الحماض الكيتوني.</li>
+<li>GLP-1 agonists: توجيه الجمعيات المشتركة (٢٠٢٤، ومنها ASA) يرى أن أغلب المرضى يكملونها قبل العملية الاختيارية. لمن هم أعلى خطرًا (مثل الجرعة الأعلى) حمية سوائل ٢٤ ساعة أو سونار للمعدة. ANZCA توصي بحمية السوائل ٢٤ ساعة للجميع.</li>
+<li>ACEi/ARB (AHA/ACC 2024): يجوز إيقافها قبل العملية إذا استُعملت للضغط مع ضغط مسيطر عليه، وتُستأنف بعد العملية عند الاستقرار. تُكمل عند مرضى فشل القلب.</li>
+<li>حاصرات بيتا (AHA/ACC 2024): من لديه مؤشر لبدئها قبل العملية يبدؤها قبلها ٧ أيام على الأقل. الستاتين لم أتحقق منه.</li>
+</ul></div>
+</section>
+
+<section class="sec" id="t-dose">
+<h1>حاسبة الجرعات الدوائية</h1>
+<p class="sub">Drug Dosage Calculator · جرعات تقريبية حسب الوزن الفعلي. راجع كل رقم قبل الاستخدام.</p>
+<div class="card">
+<div class="wr"><label for="wt" style="margin:0;flex:1;color:var(--ink)">وزن المريض (kg)</label><input id="wt" type="number" inputmode="decimal" min="1" max="250" step="0.1" placeholder="مثال: 70"></div>
+<input id="ws" type="range" min="1" max="200" step="1" value="70" aria-label="شريط الوزن">
+<div class="ticks"><span>1</span><span>50</span><span>100</span><span>150</span><span>200 kg</span></div>
+<label style="margin-top:12px">الفئة</label><div class="seg" role="group" aria-label="الفئة"><button id="gA" aria-pressed="true">بالغ</button><button id="gC" aria-pressed="false">طفل ٣–١٢</button></div>
+</div>
+<div class="chips" id="gchips"></div>
+<div id="dmsg"></div><div id="dout"></div>
+</section>
+
+<section class="sec" id="t-em">
+<h1>المراقبة والطوارئ</h1>
+<p class="sub">Intra-Op Vitals &amp; Emergencies · اطلب المساعدة أولًا. إن لم يتضح السبب فابدأ بنهج ABCDE.</p>
+<div class="mode"><button type="button" id="mV" aria-pressed="false">مراقبة أثناء العملية</button><button type="button" id="mE" class="r" aria-pressed="true">بروتوكولات الطوارئ</button></div>
+<div id="pV" hidden>
+<div class="vt">
+<div class="card"><label for="vs">SpO2 (%)</label><input id="vs" type="number" inputmode="decimal" placeholder="—"></div>
+<div class="card"><label for="vh">HR (bpm)</label><input id="vh" type="number" inputmode="numeric" placeholder="—"></div>
+<div class="card"><label for="vb1">NIBP (mmHg)</label><div class="two"><input id="vb1" type="number" inputmode="numeric" placeholder="sys" aria-label="الانقباضي"><input id="vb2" type="number" inputmode="numeric" placeholder="dia" aria-label="الانبساطي"></div></div>
+<div class="card"><label for="ve">EtCO2 (mmHg)</label><input id="ve" type="number" inputmode="decimal" placeholder="—"></div>
+</div>
+<div class="card" style="margin-top:12px"><label for="vn">حالة التخدير الحالية</label><input id="vn" type="text" placeholder="ملاحظة قصيرة (اختياري)"></div>
+<div class="msg">أدخل القراءات يدويًا فقط. التطبيق غير مرتبط بجهاز المراقبة ولا يفسّر القيم ولا يحفظها.</div>
+</div>
+<div id="pE"><div class="chips" id="pchips"></div><div id="pcard"></div></div>
+</section>
+
+<section class="sec" id="t-ref">
+<h1>المرجع السريري</h1>
+<p class="sub">Quick Clinical Reference</p>
+<div class="chips" id="rchips"></div>
+<details class="rc" data-c="airway" open><summary>مقاسات مجرى الهواء (LMA Classic)</summary><div class="body">
+<table class="tb"><tr><th>المقاس</th><th>وزن المريض</th><th>أقصى حجم للكفة</th></tr><tr><td>1</td><td>حتى ٥ kg</td><td>٤ mL</td></tr><tr><td>1.5</td><td>٥–١٠ kg</td><td>٧ mL</td></tr><tr><td>2</td><td>١٠–٢٠ kg</td><td>١٠ mL</td></tr><tr><td>2.5</td><td>٢٠–٣٠ kg</td><td>١٤ mL</td></tr><tr><td>3</td><td>٣٠–٥٠ kg</td><td>٢٠ mL</td></tr><tr><td>4</td><td>٥٠–٧٠ kg</td><td>٣٠ mL</td></tr><tr><td>5</td><td>٧٠–١٠٠ kg</td><td>٤٠ mL</td></tr><tr><td>6</td><td>أكثر من ١٠٠ kg</td><td>٥٠ mL</td></tr></table>
+<p class="sub" style="margin:10px 0 0">أقصى ضغط داخل الكفة ٦٠ cm H2O. المقاس حسب الوزن الفعلي كما في جداول الشركة المصنعة. مقاسات أنبوب الرغامى (ETT) غير مدرجة لأني لم أتحقق من مصدر لها.</p></div></details>
+<details class="rc" data-c="induction"><summary>قائمة التحقق قبل التحريض</summary><div class="body"><div id="pic"></div><p class="sub" id="picn" style="margin:6px 0 0"></p><p class="ref">قائمة عامة مأخوذة من تصميم الواجهة، وغير مربوطة بمصدر معتمد.</p></div></details>
+<details class="rc" data-c="pacu"><summary>مقياس الخروج من الإفاقة (Aldrete المعدّل)</summary><div class="body"><div id="alg"></div><div id="alr"></div></div></details>
+</section>
+
+<section class="sec" id="t-src">
+<h1>المصادر</h1>
+<p class="sub">كل مصادر التطبيق في مكان واحد.</p>
+<div id="rout"></div>
+</section>
+<p class="foot">نموذج أولي للتجربة فقط. ليس بديلًا عن المراجع المعتمدة أو بروتوكول مؤسستك، ولا يُستخدم لقرار سريري دون مراجعة طبيب مختص.</p>
+</main>
+
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="pre"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>قبل العملية</span></button>
+<button role="tab" aria-selected="false" data-t="dose"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg><span>الجرعات</span></button>
+<button role="tab" aria-selected="false" data-t="em" class="e"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>الطوارئ</span></button>
+<button role="tab" aria-selected="false" data-t="ref"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg><span>المرجع</span></button>
+<button role="tab" aria-selected="false" data-t="src"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>المصادر</span></button>
+</nav>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll("nav button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+document.querySelectorAll(".sec").forEach(function(s){s.classList.toggle("on",s.id==="t-"+b.dataset.t)});window.scrollTo(0,0)}});
+
+/* ---- Doses: [group,name,adult,child,unit,cap,min,note] ---- */
+var G={ind:"الـInduction",nmb:"مرخيات العضلات",rev:"الـReversal",adj:"مسكنات ومساعدات",la:"الحد الأقصى للمخدر الموضعي"};
+var D=[
+["ind","Propofol",[1,2.5],[2.5,3.5],"mg",0,0,"mg/kg IV مع المعايرة. ٢–٢.٥ للأصحاء تحت ٥٥ سنة، و١–١.٥ للمسنين أو ASA III–IV. الأطفال من ٣ سنوات فأكثر (الملصق لا يوصي به للتحريض دون ٣ سنوات)"],
+["ind","Ketamine",[1,2],[1,2],"mg",0,0,"mg/kg IV ببطء خلال ٦٠ ثانية. الملصق: ١–٤.٥ والمتوسط ٢، أو ١–٢ بمعدل ٠.٥ mg/kg/min"],
+["ind","Etomidate",[0.2,0.6],[0.2,0.6],"mg",0,0,"mg/kg IV خلال ٣٠–٦٠ ثانية. الجرعة المعتادة ٠.٣. الملصق لا يوصي به دون ١٠ سنوات"],
+["nmb","Succinylcholine",[0.6,1.5],[1,2],"mg",0,0,"mg/kg IV. الملصق: ٠.٣–١.١ والمتوسط ٠.٦ للبالغ. الـRSI نحو ١.٥ (AHFS). الأطفال: ٢ للرضع وصغار الأطفال و١ للأكبر. تحذير مؤطر للأطفال (فرط بوتاسيوم، توقف قلب)"],
+["nmb","Rocuronium",[0.6,1.2],[0.6,0.6],"mg",0,0,"mg/kg IV. ٠.٦ تنبيب عادي، و٠.٦–١.٢ للـRSI (بالغ). الملصق لا يوصي به للـRSI عند الأطفال. جرعة الطفل ٠.٦ لم أتأكد منها"],
+["nmb","Cisatracurium",[0.15,0.2],[0.1,0.15],"mg",0,0,"mg/kg IV للتنبيب. الملصق لا يوصي به للـRSI. الطفل ٢–١٢ سنة. جرعة الصيانة ٠.٠٣ mg/kg"],
+["rev","Sugammadex",[2,4],[2,4],"mg",0,0,"الوزن الفعلي. ٢ mg/kg عند عودة الاهتزاز الثاني في TOF، ٤ عند PTC 1–2 دون اهتزاز. ١٦ للعكس الفوري بعد rocuronium (بالغ فقط). معتمد من عمر ٢ سنة"],
+["rev","Neostigmine",[0.03,0.07],[0.03,0.07],"mg",5,0,"mg/kg. ٠.٠٣ مع rocuronium أو عند ظهور الاهتزاز الثاني، ٠.٠٧ للكتل الأعمق. الحد الأقصى ٠.٠٧ mg/kg أو ٥ mg. مع glycopyrrolate نحو ١٠ mcg/kg"],
+["adj","Fentanyl",[2,2],[2,3],"mcg",0,0,"mcg/kg IV. الملصق: جرعة منخفضة ٢ للإجراءات الصغيرة، ومتوسطة ٢–٢٠ حسب الحاجة. الطفل ٢–١٢ سنة: ٢–٣"],
+["adj","Midazolam",[0,0],[0.025,0.1],"mg",6,0,"للتهدئة وريديًا ببطء مع المعايرة. البالغ: جرعة ثابتة ١–٢.٥ mg (٠.٥–١ للمسنين). الطفل: ٠.٠٥–٠.١ mg/kg (٦ أشهر–٥ سنوات، حد ٦ mg) و٠.٠٢٥–٠.٠٥ (٦–١٢ سنة، حد ١٠ mg)",[1,2.5]],
+["adj","Atropine",[0,0],[0.02,0.02],"mg",0.5,0.1,"البالغ: جرعة ثابتة ٠.٥–١ mg. الطفل: ٠.٠٢ mg/kg والحد الأقصى للجرعة الواحدة ٠.٥ mg دون ١٢ سنة. الحد الأدنى ٠.١ mg (StatPearls)",[0.5,1]],
+["adj","Ondansetron",[0,0],[0.1,0.1],"mg",4,0,"البالغ: ٤ mg جرعة ثابتة. الطفل ١ شهر–١٢ سنة: ٠.١ mg/kg حتى ٤٠ kg، وفوق ٤٠ kg ٤ mg",[4,4]],
+["adj","Paracetamol IV",[15,15],[15,15],"mg",1000,0,"كل ٦ ساعات خلال ١٥ دقيقة. ١٥ mg/kg وحد أقصى ١٠٠٠ mg للجرعة. البالغ ٥٠ kg فأكثر يُعطى ١٠٠٠ mg. الحد اليومي ٧٥ mg/kg (٤٠٠٠ mg للبالغ). الطفل ٢–١٢ سنة"],
+["la","Lidocaine بدون epinephrine",[4.5,4.5],[4.5,4.5],"mg",300,0,"إجمالي الجرعة (٤.٥ في الملصق، ٥ في CMAJ). الحد المطلق بالـmg من الممارسة العامة"],
+["la","Lidocaine مع epinephrine",[7,7],[7,7],"mg",500,0,"إجمالي الجرعة. الحد المطلق بالـmg من الممارسة العامة"],
+["la","Bupivacaine",[2,2],[2,2],"mg",150,0,"إجمالي الجرعة (٣ مع epinephrine). الحد المطلق بالـmg قيمة متحفظة من الممارسة العامة"],
+["la","Ropivacaine",[3,3],[3,3],"mg",200,0,"إجمالي الجرعة. الحد المطلق بالـmg من الممارسة العامة"]
+];
+var child=false,gsel="";
+var R={"Propofol":"ملصق FDA لـPropofol/Diprivan (مراجعة ٢٠٢٥)","Ketamine":"ملصق FDA لـKetalar","Etomidate":"ملصق FDA لـAmidate","Succinylcholine":"ملصق FDA لـAnectine/Quelicin، والـRSI من AHFS","Rocuronium":"ملصق FDA لـRocuronium (جرعة البالغ)","Cisatracurium":"ملصق FDA لـNimbex","Sugammadex":"ملصق FDA لـBRIDION","Neostigmine":"ملصق FDA لـBloxiverz","Fentanyl":"ملصق FDA لـFentanyl Citrate","Midazolam":"ملصق FDA (DailyMed) وSmPC البريطاني للأطفال","Atropine":"ملصق FDA لـAtropine Sulfate، والحد الأدنى من StatPearls","Ondansetron":"ملصق FDA لـOndansetron (Hospira 2025)","Paracetamol IV":"ملصق FDA لـOfirmev/Acetaminophen Injection","Lidocaine بدون epinephrine":"CMAJ 2022 (mg/kg)","Lidocaine مع epinephrine":"CMAJ 2022 (mg/kg)","Bupivacaine":"CMAJ 2022 (mg/kg)","Ropivacaine":"CMAJ 2022 (mg/kg)"};
+function fmt(x){return x>=100?Math.round(x):x>=10?+x.toFixed(1):+x.toFixed(2)}
+function calc(){
+var w=parseFloat($("wt").value),m=$("dmsg"),o=$("dout");m.innerHTML="";o.innerHTML="";
+if(!w){m.innerHTML='<div class="msg ok">أدخل الوزن أو حرّك الشريط لتظهر الجرعات.</div>';return}
+if(w<1||w>250){m.innerHTML='<div class="msg al">الوزن خارج المدى المقبول (١–٢٥٠ kg). تحقق من الرقم.</div>';return}
+if(child&&w>50)m.innerHTML='<div class="msg">وزن ٥٠ kg+ مع فئة الطفل. تأكد من الفئة.</div>';
+if(!child&&w<30)m.innerHTML='<div class="msg">وزن أقل من ٣٠ kg مع فئة البالغ. تأكد من الفئة.</div>';
+var h="",last="";
+D.forEach(function(d){
+if(gsel&&d[0]!==gsel)return;
+var r=child?d[3]:d[2],lo=r[0]*w,hi=r[1]*w,cap=d[5],mn=d[6],hit=false;
+if(!child&&d[8]){lo=d[8][0];hi=d[8][1]}else{if(mn){lo=Math.max(lo,mn);hi=Math.max(hi,mn)}
+if(cap&&hi>cap){hi=cap;hit=true}if(cap&&lo>cap)lo=cap}
+if(d[0]!==last){h+=(last?"</div>":"")+'<h2>'+G[d[0]]+'</h2><div class="card">';last=d[0]}
+var txt=lo===hi?fmt(lo):fmt(lo)+" – "+fmt(hi);
+h+='<div class="drug"><span class="dn">'+d[1]+(hit?'<span class="tag">الحد الأقصى</span>':'')+'</span><span class="dd n">'+txt+' <small>'+d[4]+'</small></span><span class="dm">'+d[7]+'</span></div>'});
+o.innerHTML=h+"</div>"}
+$("wt").oninput=function(){var v=parseFloat(this.value);if(v>=1&&v<=200)$("ws").value=v;calc()};$("ws").oninput=function(){$("wt").value=this.value;calc()};
+$("gA").onclick=$("gC").onclick=function(e){child=e.target.id==="gC";$("gA").setAttribute("aria-pressed",!child);$("gC").setAttribute("aria-pressed",child);calc()};
+calc();
+
+$("gchips").innerHTML=[["","الكل"]].concat(Object.keys(G).map(function(k){return[k,G[k]]})).map(function(x){return'<button type="button" class="chip" data-g="'+x[0]+'" aria-pressed="'+(x[0]==="")+'">'+x[1]+'</button>'}).join("");
+$("gchips").onclick=function(e){var b=e.target.closest("button");if(!b)return;gsel=b.dataset.g;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});calc()};
+/* ---- Emergency ---- */
+var E=[
+["نهج ABCDE للمريض المتدهور (بالغ)",[
+["أولًا: نحو ٣٠ ثانية",["تأكد من سلامتك الشخصية (قفازات ومريلة حسب الحاجة)","انظر للمريض عمومًا واسأله: كيف حالك؟ الرد الطبيعي يعني مجرى سالكًا وتنفسًا وتروية دماغية. الجمل القصيرة تدل على مشكلة تنفسية، وعدم الاستجابة علامة واضحة على مرض حرج","اطلب المساعدة، واطلب من زميل التأكد من وصولها","فاقد الوعي وغير مستجيب ولا يتنفس طبيعيًا (الشهقات المتقطعة ليست طبيعية): ابدأ الإنعاش القلبي الرئوي حسب الإرشادات. أي شك في وجود النبض يعني ابدأ CPR","ركّب pulse oximeter وECG وجهاز ضغط غير باضع بأسرع وقت، وأدخل canula وريدية وخذ الدم عند إدخالها"]],
+["A: المجرى الهوائي",["العلامات: حركة see-saw (صدر وبطن متعاكسان) واستخدام العضلات المساعدة. الزرقة المركزية علامة متأخرة. لا أصوات تنفس عند الفم والأنف يعني انسدادًا كاملًا، وضعف دخول الهواء مع ضجيج يعني انسدادًا جزئيًا","هبوط الوعي سبب شائع للانسداد. الانسداد طارئ: اطلب خبيرًا فورًا","غالبًا تكفي الطرق البسيطة: maneuvers لفتح المجرى، الشفط، oropharyngeal أو nasopharyngeal airway. التنبيب عند فشلها","أكسجين عالي التركيز بقناع ذي كيس reservoir وتدفق كافٍ (عادة ١٥ L/min). إن كان المريض منبَّبًا: bag ذاتي الانتفاخ","الهدف SpO2 ٩٤–٩٨٪، و٨٨–٩٢٪ لمن لديه خطر فشل تنفسي مع احتباس CO2"]],
+["B: التنفس",["الضائقة التنفسية: تعرق، زرقة مركزية، عضلات مساعدة، تنفس بطني","عدّ معدل التنفس: الطبيعي ١٢–٢٠ في الدقيقة. أكثر من ٢٥ أو في ازدياد علامة مرض وإنذار بتدهور مفاجئ","قيّم العمق والنمط وتماثل حركة الصدر. Stridor أو wheeze يعني انسدادًا جزئيًا مهمًا","Percussion: hyper-resonance يوحي بـpneumothorax، والـdullness يوحي بتصلب رئوي أو سائل جنبي. انحراف القصبة يعني mediastinal shift، وcrepitus تحت الجلد يعني pneumothorax حتى يثبت العكس","عالج فورًا المهددات للحياة: asthma شديد، pulmonary oedema، tension pneumothorax، massive haemothorax","الـpulse oximeter لا يكشف hypercapnia، وقد تكون القراءة طبيعية مع أكسجين إضافي وPaCO2 مرتفع جدًا","COPD: ابدأ بقناع Venturi 28% أو 24% بتدفق ٤ L/min وأعد التقييم، والهدف ٨٨–٩٢٪ لمعظمهم","تنفس غير كافٍ أو منعدم: bag-mask أو pocket mask مع طلب خبير فورًا. فكّر في NIV لمتعاون بلا انسداد مجرى"]],
+["C: الدورة الدموية",["اعتبر نقص الحجم (hypovolaemia) سبب الصدمة الأول حتى يثبت العكس، وفي المريض الجراحي استبعد النزف الظاهر والمخفي بسرعة","لون اليدين والأصابع، حرارة الأطراف، وCRT (اضغط ٥ ثوانٍ، الطبيعي أقل من ٢ ثانية). النبض المركزي والمحيطي وضغط الدم، وأوردة منخمصة تدل على نقص الحجم","Diastolic منخفض يوحي بتوسع شرياني (anaphylaxis أو sepsis). Pulse pressure ضيق (الطبيعي ٣٥–٤٥ mmHg) يوحي بتضيق شرياني (cardiogenic أو hypovolaemia)","علامات ضعف النتاج القلبي: هبوط الوعي وقلة البول (أقل من ٠.٥ mL/kg/h)","أدخل canula واسعة (14 أو 16 G) قصيرة، واحدة أو أكثر، وخذ الدم قبل إعطاء السوائل","Bolus ٥٠٠ mL crystalloid خلال أقل من ١٥ دقيقة إن كان الضغط منخفضًا. ٢٥٠ mL لفشل القلب المعروف أو الرضح، مع الإصغاء للصدر بعد كل جرعة","أعد قياس النبض والضغط كل ٥ دقائق. الهدف ضغط المريض المعتاد، أو systolic أعلى من ١٠٠ mmHg إن لم يُعرف","لا تحسن: كرر الـbolus واطلب خبيرًا. ظهور علامات فشل القلب: أبطئ السوائل أو أوقفها وفكّر في inotropes أو vasopressors","ألم صدر وشك بـACS: ECG بـ١٢ قطبًا مبكرًا. Aspirin ٣٠٠ mg مضغًا، GTN تحت اللسان، أكسجين فقط إذا SpO2 أقل من ٩٤٪، morphine وريدي بالمعايرة"]],
+["D: الوعي (Disability)",["راجع الـABC واستبعد نقص الأكسجة والهبوط","افحص سجل الأدوية بحثًا عن سبب دوائي عكوس، وأعطِ antagonist المناسب (مثل naloxone للأفيونات)","افحص الحدقتين: الحجم والتساوي والاستجابة للضوء","قيّم الوعي بـACVPU (Alert، Confused جديد، Voice، Pain، Unresponsive) أو GCS","قس سكر الدم. إن كان أقل من ٤.٠ mmol/L (نحو ٧٢ mg/dL، تحويل حسابي) عند فاقد الوعي: ١٠٪ glucose بـ٥٠ mL وريديًا، وكرر كل دقيقة حتى يستعيد وعيه أو يبلغ المجموع ٢٥٠ mL، وأعد قياس السكر. اتبع بروتوكول مؤسستك","في المريض القريب من التوقف استعمل عينة وريدية أو شريانية للسكر لأن قراءة الإصبع قد لا تُعتمد","فاقد الوعي بمجرى غير محمي: ضعه في الوضع الجانبي"]],
+["E: الكشف (Exposure)",["اكشف الجسم كاملًا عند الحاجة للفحص (نزف، جروح، طفح) مع احترام كرامة المريض وتقليل فقد الحرارة"]],
+["بعد ذلك",["تواصل بنهج SBAR أو RSVP","أعد التقييم بانتظام. قد يأخذ مفعول العلاج بضع دقائق فانتظر قليلًا قبل إعادة التقييم","هدف العلاج الأولي إبقاء المريض حيًا وتحسين حالته سريريًا لكسب وقت للتشخيص والعلاج النهائي","راجع السجل والفحوصات، وحدد مستوى الرعاية المطلوب (ward أو HDU أو ICU)، ووثّق كل شيء"]]
+],"الأرقام هنا للبالغين، وهذا نهج عام للمريض المتدهور وليس خاصًا بتخدير أثناء العملية. الأطفال لهم معدلات وجرعات مختلفة ولم تُضمَّن. عالج كل مشكلة مهددة للحياة حال اكتشافها قبل الانتقال للحرف التالي، واتبع بروتوكول مؤسستك."],
+["إيقاف القلب عند الأطفال (PALS)",[
+["ابدأ",["ابدأ CPR وابدأ التهوية بالـbag-mask مع الأكسجين","ركّب الـmonitor/defibrillator وافحص الإيقاع: هل هو قابل للصدم؟","IV/IO access. Epinephrine بأسرع ما يمكن، خصوصًا في الإيقاع غير القابل للصدم"]],
+["VF أو pVT (قابل للصدم)",["صدمة فورًا: ٢ J/kg، ثم CPR دقيقتين مع IV/IO","أعد فحص الإيقاع. إن بقي قابلًا للصدم: صدمة ٤ J/kg ثم CPR دقيقتين مع epinephrine كل ٣–٥ دقائق، وفكّر في مجرى متقدم وcapnography","إن بقي قابلًا للصدم: صدمة ٤ J/kg على الأقل (الحد الأقصى ١٠ J/kg أو جرعة البالغ) ثم CPR دقيقتين مع amiodarone أو lidocaine، وعالج الأسباب العكوسة","كرر الدورات حتى عودة الدورة (ROSC)"]],
+["Asystole أو PEA (غير قابل للصدم)",["Epinephrine بأسرع ما يمكن ثم كل ٣–٥ دقائق","CPR دقيقتين، وفكّر في مجرى متقدم وcapnography، وعالج الأسباب العكوسة","أعد فحص الإيقاع كل دقيقتين، وإن صار قابلًا للصدم فانتقل لمسار VF/pVT"]],
+["جودة الـCPR",["اضغط بقوة (عمق ثلث قطر الصدر على الأقل) وبسرعة ١٠٠–١٢٠/min، واترك الصدر يرتد كاملًا وقلّل التوقفات","بدّل من يضغط كل دقيقتين، وأسرع إن تعب","بدون مجرى متقدم: مسعف واحد ٣٠:٢ لأي عمر. مسعفان: ١٥:٢ قبل البلوغ و٣٠:٢ بعد بدء البلوغ","بمجرى متقدم: ضغطات مستمرة ونفَس كل ٢–٣ ثوانٍ","راقب ETCO2، وضغط الانبساط الباضع إن توفر"]],
+["الجرعات",["Epinephrine: ٠.٠١ mg/kg IV/IO بتركيز ٠.١ mg/mL (أي ٠.١ mL/kg حسابيًا) كل ٣–٥ دقائق، والحد الأقصى ١ mg","Amiodarone: ٥ mg/kg bolus (الحد الأقصى ٣٠٠ mg) ويمكن تكراره حتى ٣ جرعات","أو Lidocaine: ١ mg/kg"]],
+["الأسباب العكوسة",["Hypovolemia، Hypoxia، Hydrogen ion (acidosis)، Hypoglycemia، Hypo-/hyperkalemia، Hypothermia","Tension pneumothorax، Tamponade القلبي، Toxins، Thrombosis رئوي، Thrombosis تاجي"]],
+["بعد عودة الدورة",["إن عادت الدورة فانتقل إلى قائمة العناية بعد توقف القلب (Post–Cardiac Arrest Care)"]]
+],"هذا مسار توقف القلب فقط. التعريف للأطفال حتى ١٨ سنة، أما حديثو الولادة عند الولادة فلهم إرشادات إنعاش وليد منفصلة. اتبع بروتوكول مؤسستك."],
+["الحساسية المفرطة (Anaphylaxis)",[
+["فورًا",["أوقف المسبب المشتبه (مضاد حيوي، مرخٍ عضلي، لاتكس، صبغة) واطلب المساعدة","أكسجين ١٠٠٪ وأمّن المجرى الهوائي","Epinephrine وريدي ٥٠ mcg للبالغ (يُكرر حسب الاستجابة) و١ mcg/kg لطفل دون ١٢ سنة. بدون وريد: عضلي ٥٠٠ mcg للبالغ، أو ١٠ mcg/kg للطفل بحد أقصى ٥٠٠ mcg","سوائل بلورية بسرعة (٥٠٠–١٠٠٠ mL للبالغ وتُكرر حسب الاستجابة، ٢٠ mL/kg للطفل) ورفع الساقين"],],
+["إن لم يستجب",["كرر الجرعات كل ٥ دقائق ثم infusion منخفضة الجرعة (مثال: ١ mg في ١٠٠ mL ابدأ ٠.٥–١ mL/kg/h) مع طلب خبير","الضغط المقاوم: فكّر في vasopressin","الستيرويد ومضادات الهيستامين مساعدة فقط ولا تؤخر الإبينفرين. الجرعة حسب بروتوكولك"],],
+["بعد الاستقرار",["تحليل tryptase بعد ١–٢ ساعة","مراقبة في ICU وتحويل للحساسية والمناعة"]]]],
+["فرط الحرارة الخبيث (MH)",[
+["فورًا",["أوقف المبخّرات والسكسنيل كولين، واطلب المساعدة وعربة MH","أكسجين ١٠٠٪ بتدفق عالٍ (+١٠ L/min) وتهوية زائدة. انقل إلى TIVA","Dantrolene ٢.٥ mg/kg وريدي بسرعة، ثم ١ mg/kg حسب الحاجة حتى ١٠ mg/kg (AAGBI). MHAUS تذكر أن الحاجة قد تزيد، وتجاوز ١٠ mg/kg يستدعي مراجعة التشخيص"],],
+["دعم",["تبريد الجسم (سوائل باردة، كمادات) وإيقافه عند أقل من ٣٨°م","علاج فرط البوتاسيوم: calcium chloride ١٠ mg/kg أو gluconate ٣٠ mg/kg، وinsulin مع dextrose. Bicarbonate ١–٢ mEq/kg للحماض","علاج الحماض وراقب الحرارة، K، ABG، CK، بول داكن","تجنب حاصرات قنوات الكالسيوم مع dantrolene"],],
+["بعد ذلك",["ICU لمدة ٢٤ ساعة على الأقل لاحتمال العودة. Dantrolene ١ mg/kg كل ٤–٦ ساعات لمدة ٢٤ ساعة على الأقل (MHAUS)","فحص الأسرة والإحالة للتشخيص","خط MHAUS الساخن: 1-800-644-9737"]]]],
+["سمّية المخدر الموضعي (LAST)",[
+["فورًا",["أوقف الحقن واطلب المساعدة","أمّن المجرى الهوائي، أكسجين ١٠٠٪ وتهوية","علاج التشنج بـ benzodiazepine. تجنب جرعات propofol الكبيرة"],],
+["Lipid emulsion ٢٠٪",["Bolus ١.٥ mL/kg خلال دقيقة","ثم infusion بمعدل ٠.٢٥ mL/kg/min","عند عدم الاستقرار: كرر الـbolus حتى ٣ مرات وارفع الـinfusion إلى ٠.٥ mL/kg/min","الحد الأعلى التقريبي ١٢ mL/kg. احسب على الوزن النحيل (lean body mass)"],],
+["توقف القلب",["إنعاش قلبي رئوي ممتد","Epinephrine بجرعات صغيرة (أقل من ١ mcg/kg)","تجنب vasopressin وحاصرات الكالسيوم وبيتا والمخدر الموضعي"]]]],
+["لا تنبيب ولا أكسجة (CICO)",[
+["أعلن الحالة",["قل بصوت مرتفع: Can't intubate, can't oxygenate","أكسجين ١٠٠٪ وتأكد من أقصى ارتخاء عضلي (rocuronium أو sugammadex جاهز)","جهّز طقم الدخول الأمامي للرقبة. الخطوات هنا للبالغين، وللأطفال تقنية مختلفة"],],
+["Scalpel–bougie–tube",["حدد الغشاء الحلقي الدرقي (laryngeal handshake)","شق مستعرض بالمشرط (نصل رقم ١٠) عبر الغشاء ثم أدر النصل ٩٠° (الحافة الحادة نحو الذيل)","مرّر الـbougie ثم أنبوب cuffed حجم ٦.٠ وأكّد بالـcapnography"]]]],
+["تشنج الحنجرة (Laryngospasm)",[
+["خطوات",["أوقف المنبّه، اطلب المساعدة وأكسجين ١٠٠٪","Jaw thrust مع ضغط موجب مستمر (CPAP) بالقناع، وطبّق Larson's maneuver","تعميق التخدير: propofol ٠.٥–٠.٨ mg/kg وريدي","إن استمر الانسداد: succinylcholine وريدي ٠.١–٠.٥ mg/kg قد تكفي، والجرعة الكاملة ١–٢ mg/kg. بدون وريد: ٤ mg/kg عضلي","Atropine ٠.٠٢ mg/kg عند بطء القلب لدى الأطفال"]]]]
+];
+var ES={"نهج ABCDE للمريض المتدهور (بالغ)":'Resuscitation Council UK، The ABCDE Approach (نُشر ٢٠١٥، روجع ٢٠٢١، حُدّث تموز ٢٠٢٤): <a href="https://www.resus.org.uk/library/abcde-approach">resus.org.uk/library/abcde-approach</a>','إيقاف القلب عند الأطفال (PALS)':'AHA/AAP 2025، Pediatric Cardiac Arrest Algorithm: <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf">cpr.heart.org</a>. وPart 8: Pediatric Advanced Life Support، 2025 AHA/AAP Guidelines for CPR and ECC',"الحساسية المفرطة (Anaphylaxis)":"Resuscitation Council UK (الحساسية أثناء العملية) وAAGBI","فرط الحرارة الخبيث (MH)":"AAGBI Safety Guideline 2011 وMHAUS","سمّية المخدر الموضعي (LAST)":"ASRA Checklist (2020 v1.1) وNeal et al., Reg Anesth Pain Med 2017 وAAGBI","لا تنبيب ولا أكسجة (CICO)":"DAS 2015 للبالغين، Br J Anaesth 115:827–48","تشنج الحنجرة (Laryngospasm)":"Hampson-Evans, Paediatr Anaesth 2008;18:303 وGavel & Walker, BJA CEACCP 2014 وLITFL"};
+var PN=["ABCDE","PALS","Anaphylaxis","MH","LAST","CICO","Laryngospasm"],psel=0;
+function pshow(){$("pchips").innerHTML=PN.map(function(n,i){return'<button type="button" class="chip r" aria-pressed="'+(i===psel)+'" data-i="'+i+'">'+n+'</button>'}).join("");
+var c=E[psel];$("pcard").innerHTML='<div class="card pc"><div class="pt"><b>'+c[0]+'</b><span class="bd">قائمة تحقق</span></div>'+(c[2]?'<div class="msg">'+c[2]+'</div>':'')+c[1].map(function(s){return'<h3>'+s[0]+'</h3>'+s[1].map(function(x){return'<label class="stp"><input type="checkbox"><span>'+x+'</span></label>'}).join("")}).join("")+'</div>'}
+$("pchips").onclick=function(e){var b=e.target.closest("button");if(!b)return;psel=+b.dataset.i;pshow()};
+pshow();
+$("mV").onclick=$("mE").onclick=function(e){var v=e.currentTarget===$("mV");$("mV").setAttribute("aria-pressed",v);$("mE").setAttribute("aria-pressed",!v);$("pV").hidden=!v;$("pE").hidden=v};
+var PRE=[["مضادات التخثر","Douketis et al., ACCP/CHEST, Chest 2022;162:e207"],["SGLT2","FDA Drug Safety Communication 2020"],["GLP-1","Multisociety guidance 2024، Surg Obes Relat Dis 20:1183، وANZCA"],["ACEi/ARB وحاصرات بيتا","AHA/ACC 2024, Circulation 150:e351 (ملاحظة ACEi/ARB من ملخص ثانوي)"],["الصيام","إرشادات ASA، من مقال ثانوي ينقلها"],["تصنيف ASA","ASA Physical Status Classification System (اعتُمد ٢٠١٤، آخر تعديل ١٣ ديسمبر ٢٠٢٠)، asahq.org. رمز E للحالة الطارئة"],["Mallampati","Mallampati et al., Can Anaesth Soc J 1985;32:429. والصنف IV: Samsoon & Young, Anaesthesia 1987;42:487"]];
+var CR=[["مقياس Aldrete المعدّل","Aldrete JA. The post-anesthesia recovery score revisited. J Clin Anesth 1995;7:89–91. وبند الخروج ٩ أو أكثر من openanesthesia.org"],["مقاسات LMA Classic","Teleflex، LMA Ordering Guide (أقصى ضغط للكفة ٦٠ cm H2O)، وجدول المقاسات وأحجام النفخ من e-SAFE Anaesthesia (ELFH)"]];
+var rh="";[["الطوارئ",ES],["الجرعات",R]].forEach(function(g){rh+="<h3>"+g[0]+"</h3>";Object.keys(g[1]).forEach(function(k){rh+='<div class="ri"><b>'+k+"</b><span>"+g[1][k]+"</span></div>"})});
+[["قبل العملية",PRE],["المرجع السريري",CR]].forEach(function(g){rh+="<h3>"+g[0]+"</h3>"+g[1].map(function(x){return'<div class="ri"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")});
+rh+='<p class="ref">ما لم يكتمل: جرعة الطفل للـrocuronium (٠.٦ mg/kg) لم أتأكد منها، والستاتين لم أتحقق منه. الحدود المطلقة بالـmg للمخدرات الموضعية من الممارسة العامة. تحويل سكر الدم من mmol/L إلى mg/dL في خطوة D حسابي وليس من المصدر. تعريفات Mallampati من معرفتي بالأدبيات ولم أراجع نصها الأصلي. في Aldrete تُذكر الدورة الدموية بوحدة mmHg في بعض المصادر وبالنسبة المئوية في غيرها. مقاسات ETT وقائمة ما قبل التحريض لا مصدر لهما هنا. خانات المراقبة يدوية ولا تفسّر.</p>';
+$("rout").innerHTML='<div class="card">'+rh+"</div>";
+/* ---- Clinical reference ---- */
+$("rchips").innerHTML=[["","الكل"],["airway","مجرى الهواء"],["induction","التحريض"],["pacu","PACU (Aldrete)"]].map(function(x){return'<button type="button" class="chip" data-c="'+x[0]+'" aria-pressed="'+(x[0]==="")+'">'+x[1]+"</button>"}).join("");
+$("rchips").onclick=function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.querySelectorAll("details.rc").forEach(function(d){d.hidden=!!b.dataset.c&&d.dataset.c!==b.dataset.c})};
+var PI=["التحقق من جهاز التخدير","التحقق من مصدر الأكسجين","التحقق من الشفط","جاهزية الأدوية الأساسية","توصيل المراقبة القياسية"];
+$("pic").innerHTML=PI.map(function(t){return'<label class="chk"><input type="checkbox"> '+t+"</label>"}).join("");
+function pcn(){var n=$("pic").querySelectorAll("input:checked").length;$("picn").textContent=n+" / "+PI.length+" مكتمل"}
+$("pic").onchange=pcn;pcn();
+var AL=[["النشاط",["لا يحرك أي طرف","يحرك طرفين","يحرك ٤ أطراف"]],["التنفس",["انقطاع نفس","ضيق تنفس أو تنفس ضحل","يتنفس بعمق ويسعل بحرية"]],["الدورة الدموية",["ضغط الدم أبعد من ±٥٠ عن قبل التخدير","±٢٠ إلى ٥٠ عن قبل التخدير","ضمن ±٢٠ عن قبل التخدير"]],["الوعي",["لا يستجيب","يستجيب للنداء","مستيقظ تمامًا"]],["تشبع الأكسجين",["أقل من ٩٠٪ رغم الأكسجين","يحتاج أكسجينًا ليبقى فوق ٩٠٪","فوق ٩٢٪ على هواء الغرفة"]]];
+$("alg").innerHTML=AL.map(function(a,i){return'<label for="al'+i+'" style="margin-top:8px">'+a[0]+'</label><select id="al'+i+'"><option value="">اختر</option>'+a[1].map(function(t,j){return'<option value="'+j+'">'+j+" — "+t+"</option>"}).join("")+"</select>"}).join("");
+function ald(){var t=0,n=0;AL.forEach(function(a,i){var v=$("al"+i).value;if(v!==""){t+=+v;n++}});var o=$("alr");if(n<5){o.innerHTML='<div class="msg">أكمل البنود الخمسة ('+n+" من ٥).</div>";return}o.innerHTML='<div class="msg '+(t>=9?"ok":"")+'">المجموع: <span class="n">'+t+" / 10</span>. "+(t>=9?"يبلغ معيار الخروج من مرحلة الإفاقة الأولى (٩ أو أكثر). المقياس لا يشمل الألم والغثيان والقيء وموضع الجراحة، فقيّمها بشكل منفصل.":"أقل من ٩: استمر في المراقبة في وحدة الإفاقة.")+"</div>"}
+$("alg").onchange=ald;ald();
+
+/* ---- Pre-op ---- */
+var AW=[["mo","فتح الفم أقل من ٣ سم"],["td","المسافة الذقنية الدرقية أقل من ٦ سم"],["nk","محدودية حركة الرقبة"],["bd","لحية كثيفة أو أسنان أمامية بارزة"],["dh","تاريخ تنبيب صعب"]];
+var CD=[["htn","ضغط"],["dm","سكري"],["asth","ربو أو COPD"],["card","مرض قلب"],["osa","انقطاع نفس انسدادي أو شخير شديد"],["gerd","ارتجاع أو معدة ممتلئة"],["preg","حمل"],["alg","حساسية أدوية أو لاتكس"],["prev","مشكلة في تخدير سابق"],["mh","تاريخ عائلي لـMH"],["acg","مميّعات دم"],["glp","GLP-1 أو SGLT2"]];
+var TIPS={osa:"OSA: قلّل الأفيونات الطويلة وراقب ما بعد العملية",gerd:"معدة ممتلئة محتملة: فكّر في RSI",preg:"حمل: اعتبره معدة ممتلئة بعد منتصف الحمل",mh:"تاريخ MH عائلي: تجنب المبخّرات والسكسنيل كولين وجهّز dantrolene",acg:"راجع توقيت المميّعات قبل أي تخدير ناحي",glp:"GLP-1: يُكمل غالبًا، وعند الخطر حمية سوائل ٢٤ ساعة أو سونار للمعدة. SGLT2: يُوقف ٣–٤ أيام",dm:"افحص سكر الدم قبل العملية",alg:"وثّق نوع الحساسية (لاتكس، مضاد حيوي)",prev:"اطلع على تفاصيل مشكلة التخدير السابق",asth:"قيّم السيطرة على الربو وجهّز موسّع قصبات",card:"راجع تخطيط القلب والوظيفة القلبية"};
+function mk(id,a){$(id).innerHTML=a.map(function(x){return'<label class="chk"><input type="checkbox" data-k="'+x[0]+'"> '+x[1]+'</label>'}).join("")}
+mk("airway",AW);mk("cond",CD);
+function gen(g,h,vals,d,ds){$(g).innerHTML=vals.map(function(v){return'<button type="button" class="pill" data-v="'+v+'" aria-pressed="false">'+v+'</button>'}).join("");$(g).onclick=function(e){var b=e.target.closest("button");if(!b)return;var on=b.getAttribute("aria-pressed")==="true";$(h).value=on?"":b.dataset.v;$(d).textContent=on?"":ds[vals.indexOf(b.dataset.v)];$(g).querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b&&!on)});pre()}}
+gen("asaG","asa",["I","II","III","IV","V","VI"],"asaD",["مريض سليم صحيًا","مريض بمرض جهازي خفيف","مريض بمرض جهازي شديد","مرض جهازي شديد يشكّل تهديدًا دائمًا للحياة","مريض محتضر لا يُتوقع بقاؤه دون العملية","موت دماغي مُعلن وتُستأصل أعضاؤه للتبرع"]);
+gen("mpG","mp",["I","II","III","IV"],"mpD",["يُرى الحنك الرخو واللهاة والفوهة والأعمدة","يُرى الحنك الرخو والفوهة وجزء من اللهاة","يُرى الحنك الرخو وقاعدة اللهاة فقط","لا يُرى سوى الحنك الصلب"]);
+function pre(){
+var L=[],ck=function(k){var e=document.querySelector('[data-k="'+k+'"]');return e&&e.checked},v=function(i){return $(i).value};
+var w=parseFloat(v("pw")),h=parseFloat(v("ph")),bmi=(w&&h)?w/Math.pow(h/100,2):0;
+$("bmi").textContent=bmi?"BMI: "+bmi.toFixed(1):"";
+var hdr=[v("pa")?"العمر "+v("pa"):"",w?w+" kg":"",bmi?"BMI "+bmi.toFixed(1):""].filter(Boolean).join("، ");
+if(hdr)L.push(hdr);
+if(v("asa"))L.push("ASA "+v("asa")+($("emg").checked?"E":""));
+if(v("mp"))L.push("Mallampati "+v("mp"));
+var af=AW.filter(function(a){return ck(a[0])}).map(function(a){return a[1]});
+if(v("mp")==="III"||v("mp")==="IV")af.push("Mallampati "+v("mp"));
+if(bmi>=35)af.push("BMI 35 أو أكثر");
+var pm=$("pmsg"),cls="ok",t="";
+if(af.length===0){t="لا مؤشرات صعوبة مجرى هوائي ظاهرة."}
+else if(af.length===1){cls="";t="مؤشر واحد لصعوبة المجرى الهوائي. جهّز video laryngoscope."}
+else{cls="al";t="مؤشرات متعددة ("+af.length+"). جهّز خطة بديلة وأدوات مساعدة وشخصًا إضافيًا."}
+if(af.length)L.push("المجرى الهوائي: "+af.join("، "));
+var cs=CD.filter(function(c){return ck(c[0])});
+if(cs.length)L.push("التاريخ المرضي: "+cs.map(function(c){return c[1]}).join("، "));
+var tp=cs.filter(function(c){return TIPS[c[0]]}).map(function(c){return"- "+TIPS[c[0]]});
+if(tp.length)L.push("ملاحظات:\n"+tp.join("\n"));
+var fs=parseFloat(v("fs")),fl=parseFloat(v("fl")),fa=[];
+if(!isNaN(fs)){L.push("آخر صلب: "+fs+" ساعة");if(fs<6&&!$("emg").checked)fa.push("الصلب أقل من ٦ ساعات")}
+if(!isNaN(fl)){L.push("آخر سوائل صافية: "+fl+" ساعة");if(fl<2&&!$("emg").checked)fa.push("السوائل أقل من ساعتين")}
+if(fa.length){L.push("تنبيه صيام: "+fa.join("، "));t+=" تنبيه: صيام غير كافٍ ("+fa.join("، ")+")."}
+pm.innerHTML='<div class="msg '+cls+'">'+t+'</div>';
+$("sum").value=L.join("\n")}
+document.getElementById("t-pre").addEventListener("input",pre);
+document.getElementById("t-pre").addEventListener("change",pre);
+$("cp").onclick=function(){var s=$("sum");s.select();try{navigator.clipboard.writeText(s.value);$("cp").textContent="تم النسخ"}catch(e){$("cp").textContent="حدد النص وانسخه يدويًا"}setTimeout(function(){$("cp").textContent="نسخ الملخص"},2000)};
+pre();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
