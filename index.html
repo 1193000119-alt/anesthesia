@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>تطبيق التخدير السريري</title>
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F7F9;--sf:#fff;--sub:#EEF3F7;--ink:#0F2942;--mu:#4A607A;--ac:#0D7377;--acb:#0D7377;--acl:#E6F4F4;--ln:#D8E2EA;--al:#B91C1C;--alb:#FEE2E2;--wn:#B45309;--wnb:#FEF3C7;--ok:#047857;--okb:#D1FAE5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#EAF5FB;--sf:#fff;--sub:#DDEEF8;--ink:#0F2942;--mu:#486079;--ac:#0B6F9E;--acb:#0B7BA6;--acl:#D6EDF8;--ln:#BFDDEC;--al:#B91C1C;--alb:#FEE2E2;--wn:#B45309;--wnb:#FEF3C7;--ok:#047857;--okb:#D1FAE5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1620;--sf:#13232F;--sub:#1A2D3B;--ink:#E6EEF3;--mu:#9DB2C2;--ac:#4FC1B6;--acb:#0E7C80;--acl:#12353A;--ln:#26404F;--al:#FF8A80;--alb:#3A1D1B;--wn:#F0B44C;--wnb:#35290F;--ok:#6FD39A;--okb:#123324;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0C1620;--sf:#13232F;--sub:#1A2D3B;--ink:#E6EEF3;--mu:#9DB2C2;--ac:#4FC1B6;--acb:#0E7C80;--acl:#12353A;--ln:#26404F;--al:#FF8A80;--alb:#3A1D1B;--wn:#F0B44C;--wnb:#35290F;--ok:#6FD39A;--okb:#123324;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
@@ -76,16 +76,27 @@ textarea{min-height:170px;font-size:13.5px;line-height:1.7}
 .stp input{width:20px;height:20px;min-height:20px;padding:0;flex:none;margin-top:4px;accent-color:var(--al)}
 .dsc{font-size:12px;color:var(--mu);margin:4px 0 0;min-height:20px}
 input[type=range]{-webkit-appearance:none;appearance:none;height:8px;min-height:0;padding:0;border:0;background:var(--sub);border-radius:99px;margin:14px 0 6px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acb);border:3px solid var(--sf);box-shadow:0 2px 6px rgba(13,115,119,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acb);border:3px solid var(--sf);box-shadow:0 2px 6px rgba(11,123,166,.35)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acb);border:3px solid var(--sf)}
 .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mu);font-weight:600}
 .wr{display:flex;align-items:center;gap:8px}.wr input[type=number]{width:96px;text-align:center;font-weight:800;color:var(--ac)}
 .tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{padding:6px 4px;border-top:1px solid var(--ln);text-align:center}.tb th{color:var(--mu);font-size:12px;border-top:0}
 details.rc{box-shadow:none}
 .foot{font-size:12px;color:var(--mu);margin-top:18px;background:var(--wnb);color:var(--wn);padding:10px 12px;border-radius:12px;font-weight:600}
+
+#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF5FB 60%,#D6EDF8 100%);transition:opacity .6s ease,visibility .6s;padding:24px}
+#splash.out{opacity:0;visibility:hidden}
+#splash img{width:min(62vw,300px);height:auto;animation:spIn .9s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-t{font-weight:800;font-size:18px;color:#0F2942;text-align:center;animation:spIn .9s .25s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-t small{display:block;font-weight:700;font-size:13px;line-height:1.9;color:#486079;margin-top:6px}
+#splash .sp-bar{width:120px;height:3px;border-radius:99px;background:#BFDDEC;overflow:hidden;animation:spIn .9s .4s both}
+#splash .sp-bar i{display:block;height:100%;width:100%;background:#0B7BA6;transform-origin:right;animation:spBar 2.2s linear both}
+@keyframes spIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#splash img,#splash .sp-t,#splash .sp-bar,#splash .sp-bar i{animation:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0B5A6B">
+<meta name="theme-color" content="#EAF5FB">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="التخدير السريري">
@@ -94,7 +105,9 @@ details.rc{box-shadow:none}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-<header><div class="hd"><span class="logo"><img src="icon-192.png" alt="" width="36" height="36" style="width:100%;height:100%;border-radius:12px;display:block"></span><div><b>تطبيق التخدير السريري</b><small>مرجع سريع للتخدير</small></div><span class="badge">نموذج أولي</span></div></header>
+<div id="splash" role="img" aria-label="جامعة المعارف - كلية التقنيات الصحية والطبية"><img src="logo-college.png" alt="" width="700"><div class="sp-t">تطبيق التخدير السريري<small>جامعة المعارف<br>كلية التقنيات الصحية والطبية<br>قسم تقنيات التخدير</small></div><div class="sp-bar"><i></i></div></div>
+<script>(function(){var s=document.getElementById("splash");function hide(){s.classList.add("out");setTimeout(function(){s.remove()},700)}var t=setTimeout(hide,2400);s.addEventListener("click",function(){clearTimeout(t);hide()})})()</script>
+<header><div class="hd"><span class="logo"><img src="icon-192.png" alt="" width="36" height="36" style="width:100%;height:100%;border-radius:12px;display:block"></span><div><b>تطبيق التخدير السريري</b><small style="line-height:1.45;display:block;margin-top:2px">كلية التقنيات الصحية والطبية<br>قسم تقنيات التخدير</small></div><span class="badge">نموذج أولي</span></div></header>
 <main>
 <section class="sec on" id="t-pre">
 <h1>تقييم ما قبل العملية</h1>
